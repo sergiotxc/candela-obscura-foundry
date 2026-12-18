@@ -14,7 +14,7 @@ Es un proyecto de aficionados, gratuito y sin ánimo de lucro. No está afiliado
 2. Pega esta URL en **URL del manifiesto** y pulsa **Instalar**:
 
    ```
-   https://github.com/sergiotxc/candela-obscura-foundry/releases/latest/download/system.json
+   https://raw.githubusercontent.com/sergiotxc/candela-obscura-foundry/v14/system.json
    ```
 
 3. Crea un mundo con el sistema **Candela Obscura (no oficial, en español)**.

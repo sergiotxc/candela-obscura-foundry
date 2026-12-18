@@ -15,7 +15,9 @@ const manifest = JSON.parse(fs.readFileSync("system.json", "utf8"));
 Object.assign(manifest, {
   version,
   url: base,
-  manifest: `${base}/releases/latest/download/system.json`,
+  // Cada línea (v13 en «main», v14 en «v14») tiene su propio manifiesto: así las dos versiones conviven y
+  // cada instalación solo recibe las actualizaciones de su línea, sea cual sea la release marcada como «latest».
+  manifest: `https://raw.githubusercontent.com/${repo}/v14/system.json`,
   download: `${base}/releases/download/v${version}/${manifest.id}.zip`,
   readme: `${base}#readme`,
   bugs: `${base}/issues`,
