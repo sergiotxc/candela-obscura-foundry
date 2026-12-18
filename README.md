@@ -25,10 +25,10 @@ Foundry avisará cuando haya versiones nuevas.
 
 Requiere Foundry VTT v14.
 
-**¿Sigues en Foundry v13?** Usa la versión 1.0.6 (rama `main`), con este manifiesto:
+**¿Sigues en Foundry v13?** Usa la versión 1.0.x (rama `main`), con este manifiesto:
 
 ```
-https://github.com/sergiotxc/candela-obscura-foundry/releases/download/v1.0.6/system.json
+https://raw.githubusercontent.com/sergiotxc/candela-obscura-foundry/main/system.json
 ```
 
 ## Capturas
