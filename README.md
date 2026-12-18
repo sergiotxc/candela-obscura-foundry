@@ -25,6 +25,16 @@ Foundry avisará cuando haya versiones nuevas.
 
 Requiere Foundry VTT v13.
 
+## Capturas
+
+| Ficha de investigador | Ficha de círculo |
+| :---: | :---: |
+| ![Ficha de investigador](docs/img/investigador.webp) | ![Ficha de círculo](docs/img/circulo.webp) |
+
+| Tarjeta de tirada en el chat | Asistente de creación |
+| :---: | :---: |
+| ![Tarjeta de tirada](docs/img/tirada.webp) | ![Asistente de creación de investigador](docs/img/creacion.webp) |
+
 ## Uso
 
 - **Nuevo investigador** y **Nuevo círculo** (botones del directorio de actores) abren los asistentes de creación.
