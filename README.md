@@ -45,7 +45,7 @@ npm run build:src      # genera packs-src/ (JSON), sin Foundry
 npm run build:packs    # compila los compendios a packs/ (cierra Foundry antes)
 ```
 
-Los datos fuente están en `tools/data-*.mjs`; `packs-src/` y `packs/` se generan y no se versionan. Al publicar una etiqueta `vX.Y.Z`, GitHub Actions ejecuta las pruebas, compila los compendios y publica la release con `system.json` y `candela-obscura.zip`.
+Los datos fuente están en `tools/data-*.mjs`; `packs-src/` y `packs/` se generan y no se versionan. Al publicar una release en GitHub (Releases → Draft a new release, con una etiqueta `vX.Y.Z` nueva), GitHub Actions ejecuta las pruebas, compila los compendios y le adjunta `system.json` y `candela-obscura.zip`. Antes, añade la sección de esa versión a `CHANGELOG.md`.
 
 ## Créditos y licencias
 
