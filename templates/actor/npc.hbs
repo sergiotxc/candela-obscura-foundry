@@ -1,0 +1,38 @@
+<section class="npc-sheet">
+  <header class="sheet-header">
+    <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-action="pickImage" data-tooltip="{{localize "CANDELA.Sheet.ChangeImage"}}">
+    <div class="identity">
+      <div class="identity-row top">
+        <input class="charname" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "CANDELA.Sheet.Name"}}">
+        <input class="pronouns" type="text" name="system.pronouns" value="{{system.pronouns}}" placeholder="{{localize "CANDELA.Sheet.Pronouns"}}">
+      </div>
+      <div class="identity-row fields">
+        <label>{{localize "CANDELA.Npc.Kind.Label"}}
+          <select name="system.kind">{{#each kinds}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        </label>
+        <label>{{localize "CANDELA.Npc.Occupation"}} <input type="text" name="system.occupation" value="{{system.occupation}}"></label>
+      </div>
+    </div>
+  </header>
+  <div class="npc-body">
+    <div class="two-col">
+      <div class="panel">
+        <label class="stacked">{{localize "CANDELA.Sheet.Style"}}<textarea name="system.style" rows="2">{{system.style}}</textarea></label>
+        <label class="stacked">{{localize "CANDELA.Sheet.Question"}}<textarea name="system.question" rows="2">{{system.question}}</textarea></label>
+        <label class="stacked">{{localize "CANDELA.Sheet.Scars"}}<textarea name="system.scars" rows="2">{{system.scars}}</textarea></label>
+      </div>
+      <div class="panel">
+        <h3>{{localize "CANDELA.Npc.Harm"}}</h3>
+        <p class="hint">{{localize "CANDELA.Npc.HarmHint"}}</p>
+        {{#each harm}}
+        <label class="stacked">{{label}}<textarea name="system.harm.{{id}}" rows="2">{{value}}</textarea></label>
+        {{/each}}
+      </div>
+    </div>
+    {{#if editable}}
+    <prose-mirror name="system.notes" value="{{system.notes}}" toggled class="notes-editor">{{{enrichedNotes}}}</prose-mirror>
+    {{else}}
+    <div class="notes-view">{{{enrichedNotes}}}</div>
+    {{/if}}
+  </div>
+</section>

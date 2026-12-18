@@ -1,0 +1,14 @@
+{
+  "name": "candela-obscura-foundry",
+  "private": true,
+  "type": "module",
+  "description": "Sistema no oficial para Foundry VTT v13 (herramientas de desarrollo)",
+  "scripts": {
+    "test": "node tools/test-logic.mjs",
+    "build:src": "node tools/build-packs.mjs --src-only",
+    "build:packs": "node tools/build-packs.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.0"
+  }
+}

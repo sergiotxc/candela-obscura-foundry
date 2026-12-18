@@ -1,0 +1,19 @@
+<header class="sheet-header circle-header">
+  <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-action="pickImage" data-tooltip="{{localize "CANDELA.Sheet.ChangeImage"}}">
+  <div class="identity">
+    <div class="identity-row top">
+      <input class="charname" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "CANDELA.Circle.Name"}}">
+    </div>
+    <div class="identity-row fields">
+      <label>{{localize "CANDELA.Circle.ChapterHouse"}} <input type="text" name="system.chapterHouse" value="{{system.chapterHouse}}"></label>
+      <label>{{localize "CANDELA.Circle.Lightkeeper"}} <input type="text" name="system.lightkeeper" value="{{system.lightkeeper}}"></label>
+    </div>
+    {{#if editable}}
+    <div class="identity-row toolbar">
+      <button type="button" data-action="circleWizard"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "CANDELA.CircleCreation.Open"}}</button>
+      <button type="button" data-action="closeAssignment" data-tooltip="{{localize "CANDELA.Illumination.CloseHint"}}"><i class="fa-solid fa-flag-checkered"></i> {{localize "CANDELA.Illumination.Close"}}</button>
+      {{#if system.lastRun}}<span class="badge danger">{{localize "CANDELA.Circle.LastRun"}}</span>{{/if}}
+    </div>
+    {{/if}}
+  </div>
+</header>

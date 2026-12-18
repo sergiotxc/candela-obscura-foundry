@@ -1,0 +1,20 @@
+<li class="item draggable" data-item-id="{{item.id}}">
+  <div class="item-head">
+    <a class="item-name" data-action="itemUse" data-tooltip="{{localize "CANDELA.Ability.UseHint"}}"><i class="fa-solid fa-comment-dots"></i> <strong>{{item.name}}</strong></a>
+    <small>{{item.reference}}</small>
+    {{#if item.hasUses}}
+    <span class="uses" data-tooltip="{{localize "CANDELA.Uses.Label"}}">
+      {{#if editable}}<a data-action="itemUses" data-delta="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
+      <span>{{item.system.uses.value}}/{{item.system.uses.max}}</span>
+      {{#if editable}}<a data-action="itemUses" data-delta="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </span>
+    {{/if}}
+    {{#if editable}}
+    <span class="controls">
+      <a data-action="itemEdit" data-tooltip="{{localize "CANDELA.Edit"}}"><i class="fa-solid fa-pen-to-square"></i></a>
+      <a data-action="itemDelete" data-tooltip="{{localize "CANDELA.Delete"}}"><i class="fa-solid fa-trash"></i></a>
+    </span>
+    {{/if}}
+  </div>
+  <div class="item-body">{{{item.description}}}</div>
+</li>

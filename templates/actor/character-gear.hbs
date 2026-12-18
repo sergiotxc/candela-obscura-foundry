@@ -1,0 +1,44 @@
+<section class="tab gear {{tab.cssClass}}" data-group="primary" data-tab="gear">
+  <div class="gear-slots{{#if gearOver}} over{{/if}}">
+    <span>{{localize "CANDELA.Gear.Slots"}}</span>
+    {{#each gearPips}}<span class="pip{{#if filled}} filled{{/if}}"></span>{{/each}}
+    <span class="count">{{gearUsed}}/{{gearSlots}}</span>
+    <label class="bonus" data-tooltip="{{localize "CANDELA.Gear.BonusHint"}}">{{localize "CANDELA.Gear.Bonus"}}
+      <input type="number" name="system.gearBonus" value="{{system.gearBonus}}" min="0" step="1">
+    </label>
+  </div>
+  <p class="hint">{{localize "CANDELA.Gear.Hint"}}</p>
+  <div class="item-group">
+    <h3>{{localize "CANDELA.Gear.Own"}}
+      {{#if editable}}
+      <a class="control" data-action="openPack" data-pack="equipo" data-tooltip="{{localize "CANDELA.Sheet.OpenCompendium"}}"><i class="fa-solid fa-book-atlas"></i></a>
+      <a class="control" data-action="itemCreate" data-type="gear" data-category="specialty" data-tooltip="{{localize "CANDELA.Gear.Add"}}"><i class="fa-solid fa-plus"></i></a>
+      {{/if}}
+    </h3>
+    <ol class="item-list">
+      {{#each gear as |item|}}
+      {{> "systems/candela-obscura/templates/actor/parts/gear-row.hbs" item=item editable=@root.editable character=true}}
+      {{else}}
+      <li class="empty">{{localize "CANDELA.Gear.None"}}</li>
+      {{/each}}
+    </ol>
+  </div>
+  {{#if circleGear.length}}
+  <div class="item-group shared">
+    <h3>{{localize "CANDELA.Gear.FromCircle"}} <small>{{circle.name}}</small></h3>
+    <ol class="item-list">
+      {{#each circleGear as |item|}}
+      <li class="item marked" data-circle-item-id="{{item.id}}">
+        <div class="item-head">
+          <span class="mark-box filled"></span>
+          <strong>{{item.name}}</strong>
+          {{#if item.system.effect}}<span class="effect">{{item.system.effect}}</span>{{/if}}
+          <span class="controls"><a data-action="releaseCircleGear" data-tooltip="{{localize "CANDELA.Gear.Release"}}"><i class="fa-solid fa-rotate-left"></i></a></span>
+        </div>
+        <div class="item-body">{{{item.description}}}</div>
+      </li>
+      {{/each}}
+    </ol>
+  </div>
+  {{/if}}
+</section>

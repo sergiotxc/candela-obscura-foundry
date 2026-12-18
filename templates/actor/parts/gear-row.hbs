@@ -1,0 +1,30 @@
+<li class="item draggable{{#if item.system.marked}} marked{{/if}}" data-item-id="{{item.id}}">
+  <div class="item-head">
+    {{#if character}}
+    <a class="mark-box{{#if item.system.marked}} filled{{/if}}" data-action="toggleMarked" data-tooltip="{{localize "CANDELA.Gear.MarkHint"}}"></a>
+    {{/if}}
+    <a class="item-name" data-action="itemChat" data-tooltip="{{localize "CANDELA.Gear.ChatHint"}}"><strong>{{item.name}}</strong></a>
+    {{#if item.system.effect}}<span class="effect">{{item.system.effect}}</span>{{/if}}
+    {{#if item.system.free}}<span class="tag" data-tooltip="{{localize "CANDELA.Gear.FreeHint"}}">{{localize "CANDELA.Gear.Free"}}</span>{{/if}}
+    {{#if item.hasUses}}
+    <span class="uses" data-tooltip="{{localize "CANDELA.Uses.Label"}}">
+      {{#if editable}}<a data-action="itemUses" data-delta="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
+      <span>{{item.system.uses.value}}/{{item.system.uses.max}}</span>
+      {{#if editable}}<a data-action="itemUses" data-delta="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </span>
+    {{/if}}
+    {{#unless character}}
+    <select class="holder" data-item-field="system.holder" data-tooltip="{{localize "CANDELA.Gear.HolderHint"}}" {{#unless editable}}disabled{{/unless}}>
+      <option value="">{{localize "CANDELA.Gear.Available"}}</option>
+      {{#each members}}<option value="{{id}}" {{#if (eq id ../item.system.holder)}}selected{{/if}}>{{name}}</option>{{/each}}
+    </select>
+    {{/unless}}
+    {{#if editable}}
+    <span class="controls">
+      <a data-action="itemEdit" data-tooltip="{{localize "CANDELA.Edit"}}"><i class="fa-solid fa-pen-to-square"></i></a>
+      <a data-action="itemDelete" data-tooltip="{{localize "CANDELA.Delete"}}"><i class="fa-solid fa-trash"></i></a>
+    </span>
+    {{/if}}
+  </div>
+  <div class="item-body">{{{item.description}}}</div>
+</li>

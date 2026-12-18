@@ -1,0 +1,42 @@
+<header class="sheet-header">
+  <img class="portrait" src="{{actor.img}}" alt="{{actor.name}}" data-action="pickImage" data-tooltip="{{localize "CANDELA.Sheet.ChangeImage"}}">
+  <div class="identity">
+    <div class="identity-row top">
+      <input class="charname" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "CANDELA.Sheet.Name"}}">
+      <input class="pronouns" type="text" name="system.pronouns" value="{{system.pronouns}}" placeholder="{{localize "CANDELA.Sheet.Pronouns"}}">
+    </div>
+    <div class="identity-row">
+      {{#if locked}}
+      <span class="badge role" data-tooltip="{{roleOriginal}}">{{#if roleLabel}}{{roleLabel}}{{else}}{{localize "CANDELA.Sheet.NoRole"}}{{/if}}</span>
+      <span class="badge specialty" data-tooltip="{{specialtyOriginal}}">{{#if specialtyLabel}}{{specialtyLabel}}{{else}}{{localize "CANDELA.Sheet.NoSpecialty"}}{{/if}}</span>
+      {{else}}
+      <select name="system.role" data-tooltip="{{localize "CANDELA.Sheet.Role"}}">
+        <option value="">— {{localize "CANDELA.Sheet.Role"}} —</option>
+        {{#each roles}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+      <select name="system.specialty" data-tooltip="{{localize "CANDELA.Sheet.Specialty"}}">
+        <option value="">— {{localize "CANDELA.Sheet.Specialty"}} —</option>
+        {{#each specialties}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+      {{/if}}
+      {{#if circle}}
+      <a class="badge circle-link" data-action="openActor" data-actor-id="{{circle.id}}" data-tooltip="{{localize "CANDELA.Sheet.OpenCircle"}}"><i class="fa-solid fa-circle-notch"></i> {{circle.name}}</a>
+      {{else}}
+      <span class="badge muted" data-tooltip="{{localize "CANDELA.Sheet.NoCircleHint"}}"><i class="fa-solid fa-circle-notch"></i> {{localize "CANDELA.Sheet.NoCircle"}}</span>
+      {{/if}}
+      {{#if system.incapacitated}}<a class="badge danger" data-action="toggleIncapacitated" data-tooltip="{{localize "CANDELA.Sheet.IncapacitatedHint"}}"><i class="fa-solid fa-skull"></i> {{localize "CANDELA.Sheet.Incapacitated"}}</a>{{/if}}
+    </div>
+    {{#if editable}}
+    <div class="identity-row toolbar">
+      {{#unless system.created}}
+      <button type="button" class="primary" data-action="wizard"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "CANDELA.Creation.Open"}}</button>
+      {{/unless}}
+      <button type="button" data-action="takeMarks" data-tooltip="{{localize "CANDELA.Marks.ButtonHint"}}"><i class="fa-solid fa-droplet"></i> {{localize "CANDELA.Marks.Button"}}</button>
+      <button type="button" data-action="assist" data-tooltip="{{localize "CANDELA.Assist.ButtonHint"}}"><i class="fa-solid fa-handshake-angle"></i> {{localize "CANDELA.Assist.Button"}}</button>
+      <button type="button" data-action="downtime" data-tooltip="{{localize "CANDELA.Downtime.ButtonHint"}}"><i class="fa-solid fa-bed"></i> {{localize "CANDELA.Downtime.Button"}}</button>
+      <button type="button" data-action="advance" data-tooltip="{{localize "CANDELA.Advance.ButtonHint"}}"><i class="fa-solid fa-arrow-up-right-dots"></i> {{localize "CANDELA.Advance.Button"}}</button>
+      <button type="button" class="lock{{#unless locked}} open{{/unless}}" data-action="toggleLock" data-tooltip="{{#if locked}}{{localize "CANDELA.Sheet.Unlock"}}{{else}}{{localize "CANDELA.Sheet.Lock"}}{{/if}}"><i class="fa-solid {{#if locked}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button>
+    </div>
+    {{/if}}
+  </div>
+</header>

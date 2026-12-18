@@ -1,0 +1,62 @@
+<section class="item-sheet-body">
+  <header class="sheet-header">
+    <img class="portrait small" src="{{item.img}}" alt="{{item.name}}" data-action="pickImage" data-tooltip="{{localize "CANDELA.Sheet.ChangeImage"}}">
+    <div class="identity">
+      <input class="charname" type="text" name="name" value="{{item.name}}" placeholder="{{localize "CANDELA.Sheet.Name"}}">
+      {{#if isGM}}
+      <div class="identity-row fields">
+        <label>{{localize "CANDELA.Item.Original"}} <input type="text" name="system.original" value="{{system.original}}"></label>
+        <label class="short">{{localize "CANDELA.Item.Page"}} <input type="number" name="system.page" value="{{system.page}}" min="0" step="1"></label>
+      </div>
+      {{/if}}
+    </div>
+  </header>
+  <div class="item-fields">
+    <div class="form-group">
+      <label>{{localize "CANDELA.Item.Category"}}</label>
+      <div class="form-fields"><select name="system.category">{{#each categories}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    </div>
+    {{#if isAbility}}
+    <div class="form-group">
+      <label>{{localize "CANDELA.Item.Source"}}</label>
+      <div class="form-fields"><select name="system.source"><option value="">—</option>{{#each sources}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "CANDELA.Uses.Label"}}</label>
+      <div class="form-fields">
+        <input type="number" name="system.uses.value" value="{{system.uses.value}}" min="0" step="1">
+        <span>/</span>
+        <input type="number" name="system.uses.max" value="{{system.uses.max}}" min="0" step="1">
+        <select name="system.uses.per">{{#each periods}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </div>
+      <p class="hint">{{localize "CANDELA.Uses.Hint"}}</p>
+    </div>
+    {{else}}
+    <div class="form-group">
+      <label>{{localize "CANDELA.Gear.Effect"}}</label>
+      <div class="form-fields"><input type="text" name="system.effect" value="{{system.effect}}"></div>
+      <p class="hint">{{localize "CANDELA.Gear.EffectHint"}}</p>
+    </div>
+    <div class="form-group">
+      <label>{{localize "CANDELA.Uses.Label"}}</label>
+      <div class="form-fields">
+        <input type="number" name="system.uses.value" value="{{system.uses.value}}" min="0" step="1">
+        <span>/</span>
+        <input type="number" name="system.uses.max" value="{{system.uses.max}}" min="0" step="1">
+      </div>
+      <p class="hint">{{localize "CANDELA.Gear.UsesHint"}}</p>
+    </div>
+    <div class="form-group">
+      <label>{{localize "CANDELA.Gear.Free"}}</label>
+      <div class="form-fields"><input type="checkbox" name="system.free" {{#if system.free}}checked{{/if}}></div>
+      <p class="hint">{{localize "CANDELA.Gear.FreeHint"}}</p>
+    </div>
+    {{/if}}
+  </div>
+  <h3>{{localize "CANDELA.Item.Description"}}</h3>
+  {{#if editable}}
+  <prose-mirror name="system.description" value="{{system.description}}" toggled class="notes-editor">{{{enrichedDescription}}}</prose-mirror>
+  {{else}}
+  <div class="notes-view">{{{enrichedDescription}}}</div>
+  {{/if}}
+</section>

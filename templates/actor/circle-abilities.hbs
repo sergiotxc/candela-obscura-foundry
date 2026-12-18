@@ -1,0 +1,18 @@
+<section class="tab abilities {{tab.cssClass}}" data-group="primary" data-tab="abilities">
+  <div class="item-group">
+    <h3>{{localize "CANDELA.Ability.CircleAbilities"}}
+      {{#if editable}}
+      <a class="control" data-action="openPack" data-pack="habilidades" data-tooltip="{{localize "CANDELA.Sheet.OpenCompendium"}}"><i class="fa-solid fa-book-atlas"></i></a>
+      <a class="control" data-action="itemCreate" data-type="ability" data-category="circle" data-tooltip="{{localize "CANDELA.Ability.Add"}}"><i class="fa-solid fa-plus"></i></a>
+      {{/if}}
+    </h3>
+    <p class="hint">{{localize "CANDELA.Circle.AbilitiesHint"}}</p>
+    <ol class="item-list">
+      {{#each abilities as |item|}}
+      {{> "systems/candela-obscura/templates/actor/parts/ability-row.hbs" item=item editable=@root.editable}}
+      {{else}}
+      <li class="empty">{{localize "CANDELA.Ability.None"}}</li>
+      {{/each}}
+    </ol>
+  </div>
+</section>

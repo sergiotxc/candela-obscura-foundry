@@ -1,0 +1,142 @@
+{
+  "id": "candela-obscura",
+  "title": "Candela Obscura (no oficial, en español)",
+  "description": "Sistema no oficial para Foundry VTT v13, compatible con Candela Obscura™ (Darrington Press), con todos los textos en español: fichas de investigador, círculo y PNJ, tiradas de acción con dados dorados, resistencias, marcas y cicatrices, creación de personajes y círculos, Iluminación, avance y cuentas atrás. Basado en candelafvtt de Ceriath.",
+  "version": "1.0.6",
+  "license": "LICENSE.txt",
+  "authors": [
+    {
+      "name": "sergiotxc (adaptación a V13 y traducción al español)",
+      "url": "https://github.com/sergiotxc"
+    },
+    {
+      "name": "Ceriath (sistema original candelafvtt)",
+      "url": "https://github.com/ceriath/candelafvtt"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "esmodules": [
+    "candela.mjs"
+  ],
+  "styles": [
+    "styles/candela.css"
+  ],
+  "socket": true,
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English (texto en español)",
+      "path": "lang/es.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "notes"
+        ]
+      },
+      "circle": {
+        "htmlFields": [
+          "notes"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "notes"
+        ]
+      }
+    },
+    "Item": {
+      "ability": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "gear": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "habilidades",
+      "label": "Habilidades",
+      "path": "packs/habilidades",
+      "type": "Item",
+      "system": "candela-obscura",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "equipo",
+      "label": "Equipo y artefactos",
+      "path": "packs/equipo",
+      "type": "Item",
+      "system": "candela-obscura",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "macros",
+      "label": "Macros de Candela Obscura",
+      "path": "packs/macros",
+      "type": "Macro",
+      "system": "candela-obscura",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "manual",
+      "label": "Manual del sistema",
+      "path": "packs/manual",
+      "type": "JournalEntry",
+      "system": "candela-obscura",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Candela Obscura",
+      "sorting": "m",
+      "color": "#8a6a1f",
+      "packs": [
+        "manual",
+        "habilidades",
+        "equipo",
+        "macros"
+      ]
+    }
+  ],
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "marks.body",
+  "secondaryTokenAttribute": "marks.bleed",
+  "url": "https://github.com/sergiotxc/candela-obscura-foundry",
+  "manifest": "https://github.com/sergiotxc/candela-obscura-foundry/releases/latest/download/system.json",
+  "download": "https://github.com/sergiotxc/candela-obscura-foundry/releases/download/v1.0.6/candela-obscura.zip",
+  "readme": "https://github.com/sergiotxc/candela-obscura-foundry#readme",
+  "bugs": "https://github.com/sergiotxc/candela-obscura-foundry/issues",
+  "changelog": "https://github.com/sergiotxc/candela-obscura-foundry/blob/main/CHANGELOG.md"
+}

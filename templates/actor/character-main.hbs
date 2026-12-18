@@ -1,0 +1,101 @@
+<section class="tab main {{tab.cssClass}}" data-group="primary" data-tab="main">
+  <div class="main-grid">
+    <div class="drives">
+      {{#each drives as |drive|}}
+      <div class="drive-block drive-{{drive.id}}">
+        <div class="drive-head">
+          <h3>{{drive.label}}</h3>
+          <div class="drive-track" data-tooltip="{{localize "CANDELA.Sheet.DriveHint"}}">
+            <span class="track-label">{{localize "CANDELA.Sheet.Drives"}}<small>{{localize "CANDELA.Sheet.Max"}}</small></span>
+            {{#each drive.cells}}
+            <span class="cell{{#if gap}} gap{{/if}}">
+              <a class="pip{{#if filled}} filled{{/if}}{{#unless available}} off{{/unless}}" data-action="setDrive" data-drive="{{drive.id}}" data-n="{{n}}"></a>
+              <a class="notch{{#if available}} filled{{/if}}" data-action="setDriveMax" data-drive="{{drive.id}}" data-n="{{n}}"></a>
+            </span>
+            {{/each}}
+            <span class="count">{{drive.value}}/{{drive.max}}</span>
+          </div>
+        </div>
+        <div class="resistance-row" data-tooltip="{{localize "CANDELA.Sheet.ResistanceHint"}}">
+          <span class="track-label">{{localize "CANDELA.Sheet.Resistance"}}</span>
+          {{#each drive.resistance}}
+          <a class="tri{{#if filled}} filled{{/if}}{{#unless available}} off{{/unless}}" data-action="setResistance" data-drive="{{drive.id}}" data-n="{{n}}"></a>
+          {{/each}}
+          <span class="count">{{drive.resistanceValue}}/{{drive.resistanceMax}}</span>
+        </div>
+        <ul class="actions">
+          {{#each drive.actions as |action|}}
+          <li class="action" data-action-id="{{action.id}}">
+            <a class="diamond{{#if action.gilded}} gilded{{/if}}" data-action="toggleGilded" data-tooltip="{{#if action.gilded}}{{localize "CANDELA.Sheet.Gilded"}}{{else}}{{localize "CANDELA.Sheet.NotGilded"}}{{/if}}"></a>
+            <a class="action-name" data-action="rollAction" data-drag-action="{{action.id}}" data-tooltip="{{localize "CANDELA.Sheet.RollHint"}}">
+              <strong>{{action.label}}</strong><em>{{action.hint}}</em>
+            </a>
+            <span class="dots">
+              {{#each action.dots}}<a class="dot{{#if filled}} filled{{/if}}" data-action="setRating" data-n="{{n}}"></a>{{/each}}
+            </span>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+      {{/each}}
+      <p class="hint footer">{{localize "CANDELA.Sheet.ResistFooter"}}</p>
+    </div>
+
+    <div class="status">
+      <div class="panel marks">
+        <h3>{{localize "CANDELA.Sheet.Marks"}}</h3>
+        {{#each marks as |mark|}}
+        <div class="mark-row mark-{{mark.id}}" data-tooltip="{{mark.hint}}">
+          <span class="mark-label">{{mark.label}}</span>
+          {{#each mark.pips}}<a class="pip mark-pip{{#if filled}} filled{{/if}}" data-action="setMark" data-mark="{{mark.id}}" data-n="{{n}}"></a>{{/each}}
+        </div>
+        {{/each}}
+        <p class="hint">{{localize "CANDELA.Sheet.MarksHint"}}</p>
+      </div>
+
+      <div class="panel scars">
+        <h3>{{localize "CANDELA.Sheet.Scars"}} <span class="count">{{scarCount}}</span>
+          {{#if editable}}<a class="control" data-action="addScar" data-tooltip="{{localize "CANDELA.Scar.Add"}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+        </h3>
+        {{#if fatal}}<p class="warn"><i class="fa-solid fa-skull"></i> {{localize "CANDELA.Scar.Fatal"}}</p>{{/if}}
+        {{#each scars as |scar|}}
+        <div class="scar" data-index="{{scar.index}}">
+          <div class="scar-row">
+            <input type="text" value="{{scar.name}}" data-array="scars" data-field="name" placeholder="{{localize "CANDELA.Scar.Name"}}">
+            <select data-array="scars" data-field="type">
+              {{#each scar.types}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select>
+            <a class="control" data-action="arrayDelete" data-array="scars" data-tooltip="{{localize "CANDELA.Delete"}}"><i class="fa-solid fa-trash"></i></a>
+          </div>
+          <input type="text" value="{{scar.description}}" data-array="scars" data-field="description" placeholder="{{localize "CANDELA.Scar.Description"}}">
+          <div class="scar-row shift">
+            <span>−1</span>
+            <select data-array="scars" data-field="from"><option value="">—</option>{{#each scar.fromOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <span>+1</span>
+            <select data-array="scars" data-field="to"><option value="">—</option>{{#each scar.toOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+          </div>
+          <div class="scar-row heal" data-tooltip="{{localize "CANDELA.Scar.HealHint"}}">
+            <span>{{localize "CANDELA.Scar.Healing"}}</span>
+            {{#if scar.healPips}}
+              {{#each scar.healPips}}<a class="pip heal-pip{{#if filled}} filled{{/if}}" data-action="healScar" data-n="{{n}}"></a>{{/each}}
+            {{else}}
+              <input type="number" min="0" step="1" value="{{scar.healing}}" data-array="scars" data-field="healing">
+            {{/if}}
+          </div>
+        </div>
+        {{else}}
+        <p class="empty">{{localize "CANDELA.Scar.None"}}</p>
+        {{/each}}
+      </div>
+
+      <div class="panel train">
+        <h3>{{localize "CANDELA.Sheet.TrainDice"}}</h3>
+        <div class="stepper" data-tooltip="{{localize "CANDELA.Sheet.TrainDiceHint"}}">
+          <a data-action="setTrain" data-delta="-1"><i class="fa-solid fa-minus"></i></a>
+          <span class="value">{{system.trainDice}}</span>
+          <a data-action="setTrain" data-delta="1"><i class="fa-solid fa-plus"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

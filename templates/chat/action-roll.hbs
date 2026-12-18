@@ -1,0 +1,58 @@
+<div class="candela-card roll{{#if state.superseded}} superseded{{/if}}{{#if resolved}} outcome-{{resolved.key}}{{/if}}">
+  <header class="card-header">
+    <h3>{{actionLabel}}{{#if isResistance}} · {{localize "CANDELA.Resist.CardTag"}}{{/if}}</h3>
+    {{#if isAction}}
+    <div class="tags">
+      <span class="tag">{{driveLabel}}</span>
+    </div>
+    {{/if}}
+  </header>
+  <div class="card-body">
+    {{#if state.note}}<p class="note"><em>{{state.note}}</em></p>{{/if}}
+    {{#if zeroMode}}<p class="zero">{{localize "CANDELA.Roll.ZeroMode"}}</p>{{/if}}
+    <ol class="candela-dice">
+      {{#each dice}}
+      <li class="die tier-{{tier}}{{#if gilded}} gilded{{/if}}{{#if chosen}} chosen{{/if}}"{{#if gilded}} data-tooltip="{{localize "CANDELA.Roll.GildedDie"}}"{{/if}}>{{value}}</li>
+      {{/each}}
+    </ol>
+    {{#if state.spent.length}}
+    <p class="spent">{{#each state.spent}}<span>{{this}}</span>{{/each}}</p>
+    {{/if}}
+
+    {{#if state.superseded}}
+    <p class="superseded-note">{{localize "CANDELA.Resist.Superseded"}}</p>
+    {{else}}
+      {{#if resolved}}
+      <div class="result">
+        <span class="value">{{resolved.value}}</span>
+        <div class="text">
+          <strong>{{resolved.label}}</strong>
+          <span>{{resolved.hint}}</span>
+          {{#if resolved.recoverText}}<span class="recover"><i class="fa-solid fa-diamond"></i> {{resolved.recoverText}}</span>{{/if}}
+        </div>
+      </div>
+      {{/if}}
+      {{#if pending}}
+      <p class="choose">{{localize "CANDELA.Roll.Choose"}}</p>
+      <div class="card-buttons">
+        <button type="button" data-candela-roll="keep">
+          <strong>{{keep.value}}</strong> — {{keep.label}}
+        </button>
+        {{#if gildedChoice}}
+        <button type="button" class="gilded" data-candela-roll="gilded">
+          <i class="fa-solid fa-diamond"></i> <strong>{{gildedChoice.value}}</strong> — {{gildedChoice.label}}
+          <small>{{localize "CANDELA.Roll.TakeGilded"}} {{driveLabel}}</small>
+        </button>
+        {{/if}}
+      </div>
+      {{/if}}
+      {{#if canResist}}
+      <div class="card-buttons">
+        <button type="button" class="resist" data-candela-roll="resist">
+          <i class="fa-solid fa-shield-halved"></i> {{localize "CANDELA.Resist.Button"}} {{driveLabel}} (<span data-resist-left></span>)
+        </button>
+      </div>
+      {{/if}}
+    {{/if}}
+  </div>
+</div>

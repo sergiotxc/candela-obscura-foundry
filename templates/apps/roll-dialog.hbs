@@ -1,0 +1,96 @@
+<div class="candela-roll-form">
+  {{#if fixed}}
+  <div class="roll-action-fixed">
+    <input type="hidden" name="action" value="{{action.id}}">
+    <strong class="roll-action-name">{{action.label}}</strong>
+    <span class="roll-action-meta">{{action.driveLabel}} · {{localize "CANDELA.Roll.Rating"}} {{action.rating}}{{#if action.gilded}} · <span class="gilded-mark">◆ {{localize "CANDELA.Roll.GildedAction"}}</span>{{/if}}</span>
+  </div>
+  {{else}}
+  <div class="form-group">
+    <label>{{localize "CANDELA.Roll.Action"}}</label>
+    <div class="form-fields">
+      <select name="action">
+        {{#each actions}}
+        <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}} — {{rating}}{{#if gilded}} ◆{{/if}}</option>
+        {{/each}}
+      </select>
+    </div>
+  </div>
+  {{/if}}
+
+  <fieldset>
+    <legend>{{localize "CANDELA.Roll.DriveLegend"}}</legend>
+    <div class="form-group">
+      <label>{{localize "CANDELA.Roll.DriveKey"}}</label>
+      <div class="form-fields">
+        <select name="driveKey">
+          {{#each drives}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}} ({{value}}/{{max}})</option>{{/each}}
+        </select>
+      </div>
+      <p class="hint">{{localize "CANDELA.Roll.DriveKeyHint"}}</p>
+    </div>
+    <div class="form-group">
+      <label>{{localize "CANDELA.Roll.DriveSpent"}}</label>
+      <div class="form-fields">
+        <input type="number" name="driveSpent" value="0" min="0" max="9" step="1">
+        <select name="driveWorth">
+          <option value="normal">{{localize "CANDELA.Roll.Worth.normal"}}</option>
+          <option value="first">{{localize "CANDELA.Roll.Worth.first"}}</option>
+          <option value="all">{{localize "CANDELA.Roll.Worth.all"}}</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "CANDELA.Roll.BonusLegend"}}</legend>
+    <div class="form-group">
+      <label>{{localize "CANDELA.Roll.Assist"}}</label>
+      <div class="form-fields"><input type="number" name="assist" value="0" min="0" max="6" step="1"></div>
+      <p class="hint">{{localize "CANDELA.Roll.AssistHint"}}</p>
+    </div>
+    <div class="form-group">
+      <label>{{localize "CANDELA.Roll.Bonus"}}</label>
+      <div class="form-fields"><input type="number" name="bonus" value="0" min="0" max="6" step="1"></div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "CANDELA.Roll.BonusGilded"}}</label>
+      <div class="form-fields"><input type="number" name="bonusGilded" value="0" min="0" max="6" step="1"></div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "CANDELA.Roll.Gild"}}</label>
+      <div class="form-fields"><input type="number" name="gild" value="0" min="0" max="6" step="1"></div>
+      <p class="hint">{{localize "CANDELA.Roll.GildHint"}}</p>
+    </div>
+    {{#if trainDice}}
+    <div class="form-group">
+      <label>{{localize "CANDELA.Roll.Train"}} ({{trainDice}})</label>
+      <div class="form-fields"><input type="number" name="train" value="0" min="0" max="{{trainDice}}" step="1"></div>
+    </div>
+    {{/if}}
+    {{#if stamina}}
+    <div class="form-group">
+      <label>{{localize "CANDELA.Roll.Stamina"}} ({{stamina}})</label>
+      <div class="form-fields"><input type="number" name="stamina" value="0" min="0" max="{{stamina}}" step="1"></div>
+    </div>
+    {{/if}}
+  </fieldset>
+
+  {{#if abilities.length}}
+  <p class="reminders"><strong>{{localize "CANDELA.Roll.YourAbilities"}}:</strong>
+    {{#each abilities}}<span class="tag" data-tooltip="{{tip}}">{{name}}</span>{{/each}}
+  </p>
+  {{/if}}
+  {{#if circleAbilities.length}}
+  <p class="reminders"><strong>{{localize "CANDELA.Roll.CircleAbilities"}}:</strong>
+    {{#each circleAbilities}}<span class="tag" data-tooltip="{{tip}}">{{name}}</span>{{/each}}
+  </p>
+  {{/if}}
+  {{#if gear.length}}
+  <p class="reminders"><strong>{{localize "CANDELA.Roll.MarkedGear"}}:</strong>
+    {{#each gear}}<span class="tag" data-tooltip="{{tip}}">{{name}}</span>{{/each}}
+  </p>
+  {{/if}}
+
+  <p class="pool-summary" data-pool-summary></p>
+</div>

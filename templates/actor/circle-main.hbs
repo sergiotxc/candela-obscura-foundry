@@ -1,0 +1,65 @@
+<section class="tab main {{tab.cssClass}}" data-group="primary" data-tab="main">
+  <div class="circle-grid">
+    <div class="panel illumination">
+      <h3>{{localize "CANDELA.Illumination.Title"}} <span class="count">{{system.illumination.value}}/{{system.illumination.max}}</span></h3>
+      <div class="illumination-ring">
+        {{#each illumination as |pip|}}
+        <a class="ring-pip{{#if pip.filled}} filled{{/if}}{{#if pip.milestone}} milestone{{/if}}" style="--angle: {{pip.angle}}deg" data-action="setIllumination" data-n="{{pip.n}}" data-tooltip="{{pip.n}}{{#if pip.milestone}} · {{localize "CANDELA.Illumination.Milestone"}}{{/if}}"></a>
+        {{/each}}
+        <div class="ring-center"><i class="fa-solid fa-fire-flame-simple"></i><span>{{system.illumination.value}}</span></div>
+      </div>
+      <p class="hint">{{localize "CANDELA.Illumination.Hint"}}</p>
+    </div>
+
+    <div class="panel resources">
+      <h3>{{localize "CANDELA.Resource.Title"}}
+        {{#if editable}}<a class="control" data-action="setupResources" data-tooltip="{{localize "CANDELA.Resource.SetupHint"}}"><i class="fa-solid fa-users-gear"></i></a>
+        <a class="control" data-action="refillResources" data-tooltip="{{localize "CANDELA.Resource.RefillHint"}}"><i class="fa-solid fa-arrows-rotate"></i></a>{{/if}}
+      </h3>
+      {{#each resources as |res|}}
+      <div class="resource-row" data-tooltip="{{res.hint}}">
+        <span class="res-label"><i class="{{res.icon}}"></i> {{res.label}}</span>
+        <span class="drive-track">
+          {{#each res.cells}}
+          <span class="cell{{#if gap}} gap{{/if}}">
+            <a class="pip{{#if filled}} filled{{/if}}{{#unless available}} off{{/unless}}" data-action="setResource" data-resource="{{res.id}}" data-n="{{n}}"></a>
+            <a class="notch{{#if available}} filled{{/if}}" data-action="setResourceMax" data-resource="{{res.id}}" data-n="{{n}}"></a>
+          </span>
+          {{/each}}
+        </span>
+        <span class="count">{{res.value}}/{{res.max}}</span>
+      </div>
+      {{/each}}
+      <p class="hint">{{localize "CANDELA.Resource.Hint"}}</p>
+      {{#if hasStamina}}
+      <div class="stamina" data-tooltip="{{localize "CANDELA.Circle.StaminaHint"}}">
+        <span>{{localize "CANDELA.Circle.Stamina"}}</span>
+        {{#each stamina}}<a class="diamond{{#if filled}} gilded{{/if}}" data-action="setStamina" data-n="{{n}}"></a>{{/each}}
+      </div>
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="panel members">
+    <h3>{{localize "CANDELA.Circle.Members"}} <span class="count">{{members.length}}</span></h3>
+    <p class="hint">{{localize "CANDELA.Circle.MembersHint"}}</p>
+    <ol class="member-list">
+      {{#each members as |m|}}
+      <li class="member">
+        <img src="{{m.img}}" alt="">
+        <a class="member-name" data-action="openActor" data-actor-id="{{m.id}}"><strong>{{m.name}}</strong><small>{{m.specialty}}</small></a>
+        <span class="member-marks">
+          {{#each m.marks}}<span class="mini mark-{{id}}" data-tooltip="{{label}}">{{value}}</span>{{/each}}
+        </span>
+        <span class="member-drives">
+          {{#each m.drives}}<span class="mini" data-tooltip="{{label}}">{{value}}/{{max}}</span>{{/each}}
+        </span>
+        <span class="member-scars" data-tooltip="{{localize "CANDELA.Sheet.Scars"}}"><i class="fa-solid fa-bandage"></i> {{m.scars}}</span>
+        {{#if @root.editable}}<a class="control" data-action="removeMember" data-actor-id="{{m.id}}" data-tooltip="{{localize "CANDELA.Circle.RemoveMember"}}"><i class="fa-solid fa-user-minus"></i></a>{{/if}}
+      </li>
+      {{else}}
+      <li class="empty">{{localize "CANDELA.Circle.NoMembers"}}</li>
+      {{/each}}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+<div class="countdown-body">
+  {{#each list as |c|}}
+  <div class="countdown{{#if c.done}} done{{/if}}" data-countdown-id="{{c.id}}">
+    <div class="countdown-head">
+      <span class="die-face">{{c.value}}</span>
+      <div class="countdown-title">
+        <strong>{{c.name}}</strong>
+        <small>{{c.typeLabel}}{{#if c.phaseLabel}} · {{c.phaseLabel}}{{/if}}</small>
+      </div>
+      {{#if @root.isGM}}
+      <span class="controls">
+        <a data-action="step" data-delta="-1" data-tooltip="−1"><i class="fa-solid fa-minus"></i></a>
+        <a data-action="step" data-delta="1" data-tooltip="+1"><i class="fa-solid fa-plus"></i></a>
+        <a data-action="toggleVisible" data-tooltip="{{localize "CANDELA.Countdown.VisibleHint"}}"><i class="fa-solid {{#if c.visible}}fa-eye{{else}}fa-eye-slash{{/if}}"></i></a>
+        <a data-action="remove" data-tooltip="{{localize "CANDELA.Delete"}}"><i class="fa-solid fa-trash"></i></a>
+      </span>
+      {{/if}}
+    </div>
+    {{#if @root.isGM}}
+    <div class="countdown-steps">
+      {{#each c.steps}}
+      <button type="button" data-action="outcome" data-outcome="{{outcome}}" data-tooltip="{{localize "CANDELA.Countdown.ApplyHint"}}">{{label}} <strong>−{{n}}</strong></button>
+      {{/each}}
+      {{#if c.done}}{{#if c.hasNext}}
+      <button type="button" class="primary" data-action="nextPhase"><i class="fa-solid fa-forward-step"></i> {{localize "CANDELA.Countdown.NextPhase"}}</button>
+      {{/if}}{{/if}}
+    </div>
+    {{/if}}
+  </div>
+  {{else}}
+  <p class="empty">{{localize "CANDELA.Countdown.None"}}</p>
+  {{/each}}
+  {{#if isGM}}
+  <button type="button" class="add" data-action="add"><i class="fa-solid fa-plus"></i> {{localize "CANDELA.Countdown.Add"}}</button>
+  {{/if}}
+</div>

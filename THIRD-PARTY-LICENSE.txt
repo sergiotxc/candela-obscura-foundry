@@ -1,0 +1,17 @@
+This product includes materials from Candela Obscura, (c) Critical Role, LLC. All rights reserved.
+
+This product was created using the Darrington Press Community Gaming License (DPCGL), available at https://darringtonpress.com/license/. The Public Game Content used is Candela Obscura, available at https://darringtonpress.com/.
+
+Modification: the Public Game Content has been modified by the author of this product (translated into Spanish and adapted to Foundry VTT). It was previously modified by Ceriath in the unofficial system candelafvtt (https://github.com/ceriath/candelafvtt, GNU AGPL-3.0), from which this product derives.
+
+This is an unofficial, free and non-commercial fan work for Foundry VTT, compatible with Candela Obscura(TM). It is not affiliated with, sponsored or endorsed by Darrington Press or Critical Role. This product contains no rulebook text or maps owned by Darrington Press.
+
+---
+
+Este producto incluye materiales de Candela Obscura, (c) Critical Role, LLC. Todos los derechos reservados.
+
+Se ha creado con la Darrington Press Community Gaming License (https://darringtonpress.com/license/). El contenido de juego público utilizado es Candela Obscura (https://darringtonpress.com/).
+
+Modificación: el autor de este producto ha modificado el contenido de juego público (traducción al español y adaptación a Foundry VTT). Antes lo modificó Ceriath en el sistema no oficial candelafvtt (AGPL-3.0), del que deriva este producto.
+
+Obra de aficionados, gratuita y sin ánimo de lucro, compatible con Candela Obscura(TM). No está afiliada a Darrington Press ni a Critical Role, ni cuenta con su patrocinio o aval. No contiene texto del reglamento ni mapas de Darrington Press.

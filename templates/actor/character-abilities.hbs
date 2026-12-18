@@ -1,0 +1,32 @@
+<section class="tab abilities {{tab.cssClass}}" data-group="primary" data-tab="abilities">
+  {{#each abilityGroups as |group|}}
+  <div class="item-group">
+    <h3>{{group.label}}
+      {{#if @root.editable}}
+      <a class="control" data-action="openPack" data-pack="habilidades" data-tooltip="{{localize "CANDELA.Sheet.OpenCompendium"}}"><i class="fa-solid fa-book-atlas"></i></a>
+      <a class="control" data-action="itemCreate" data-type="ability" data-category="{{group.category}}" data-tooltip="{{localize "CANDELA.Ability.Add"}}"><i class="fa-solid fa-plus"></i></a>
+      {{/if}}
+    </h3>
+    <ol class="item-list">
+      {{#each group.items as |item|}}
+      {{> "systems/candela-obscura/templates/actor/parts/ability-row.hbs" item=item editable=@root.editable}}
+      {{else}}
+      <li class="empty">{{localize "CANDELA.Ability.None"}}</li>
+      {{/each}}
+    </ol>
+  </div>
+  {{/each}}
+  {{#if circleAbilities.length}}
+  <div class="item-group shared">
+    <h3>{{localize "CANDELA.Ability.CircleAbilities"}} <small>{{circle.name}}</small></h3>
+    <ol class="item-list">
+      {{#each circleAbilities as |item|}}
+      <li class="item readonly">
+        <div class="item-head"><strong>{{item.name}}</strong><small>{{item.reference}}</small></div>
+        <div class="item-body">{{{item.description}}}</div>
+      </li>
+      {{/each}}
+    </ol>
+  </div>
+  {{/if}}
+</section>

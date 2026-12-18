@@ -1,0 +1,55 @@
+<section class="tab bonds {{tab.cssClass}}" data-group="primary" data-tab="bonds">
+  <div class="two-col">
+    <div class="panel">
+      <h3>{{localize "CANDELA.Sheet.Details"}}</h3>
+      <label class="stacked">{{localize "CANDELA.Sheet.Catalyst"}}<small>{{localize "CANDELA.Sheet.CatalystHint"}}</small>
+        <textarea name="system.catalyst" rows="3">{{system.catalyst}}</textarea></label>
+      <label class="stacked">{{localize "CANDELA.Sheet.Question"}}<small>{{localize "CANDELA.Sheet.QuestionHint"}}</small>
+        <textarea name="system.question" rows="3">{{system.question}}</textarea></label>
+      <label class="stacked">{{localize "CANDELA.Sheet.Style"}}<small>{{localize "CANDELA.Sheet.StyleHint"}}</small>
+        <textarea name="system.style" rows="2">{{system.style}}</textarea></label>
+    </div>
+    <div class="panel keys">
+      <h3>{{localize "CANDELA.Sheet.Keys"}}
+        {{#if editable}}
+        <a class="control" data-action="resetKeys" data-tooltip="{{localize "CANDELA.Sheet.KeysReset"}}"><i class="fa-solid fa-rotate-left"></i></a>
+        <a class="control" data-action="arrayAdd" data-array="keys" data-tooltip="{{localize "CANDELA.Sheet.KeysAdd"}}"><i class="fa-solid fa-plus"></i></a>
+        {{/if}}
+      </h3>
+      <p class="hint">{{localize "CANDELA.Sheet.KeysHint"}}</p>
+      {{#each keys as |key|}}
+      <div class="key-row" data-index="{{key.index}}">
+        <input type="checkbox" data-array="keys" data-field="done" {{#if key.done}}checked{{/if}} data-tooltip="{{localize "CANDELA.Sheet.KeyDone"}}">
+        <input type="text" value="{{key.text}}" data-array="keys" data-field="text">
+        <a class="control" data-action="arrayDelete" data-array="keys"><i class="fa-solid fa-trash"></i></a>
+      </div>
+      {{else}}
+      <p class="empty">{{localize "CANDELA.Sheet.KeysNone"}}</p>
+      {{/each}}
+    </div>
+  </div>
+  <div class="panel relationships">
+    <h3>{{localize "CANDELA.Relationship.Title"}}
+      {{#if editable}}<a class="control" data-action="arrayAdd" data-array="relationships" data-tooltip="{{localize "CANDELA.Relationship.Add"}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </h3>
+    <p class="hint">{{localize "CANDELA.Relationship.Hint"}}</p>
+    {{#each relationships as |rel|}}
+    <div class="relationship" data-index="{{rel.index}}">
+      <div class="rel-row">
+        <input type="text" value="{{rel.name}}" data-array="relationships" data-field="name" placeholder="{{localize "CANDELA.Relationship.Name"}}">
+        <span class="is">{{localize "CANDELA.Relationship.IsMy"}}</span>
+        <select data-array="relationships" data-field="type">
+          <option value="">—</option>
+          {{#each rel.types}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        {{#if rel.page}}<small class="page">{{localize "CANDELA.Page" page=rel.page}}</small>{{/if}}
+        <a class="control" data-action="rollRelationship" data-tooltip="{{localize "CANDELA.Relationship.RollHint"}}"><i class="fa-solid fa-dice-d6"></i></a>
+        <a class="control" data-action="arrayDelete" data-array="relationships"><i class="fa-solid fa-trash"></i></a>
+      </div>
+      <textarea rows="2" data-array="relationships" data-field="question" placeholder="{{localize "CANDELA.Relationship.QuestionPlaceholder"}}">{{rel.question}}</textarea>
+    </div>
+    {{else}}
+    <p class="empty">{{localize "CANDELA.Relationship.None"}}</p>
+    {{/each}}
+  </div>
+</section>

@@ -1,0 +1,130 @@
+<div class="creation-wrap">
+  <div class="creation-body">
+    <fieldset>
+      <legend>1 · {{localize "CANDELA.Creation.Step1"}}</legend>
+      <div class="choice-grid roles">
+        {{#each roles}}
+        <label class="choice{{#if selected}} selected{{/if}}" data-tooltip="{{hint}}">
+          <input type="radio" name="draft.role" value="{{id}}" {{#if selected}}checked{{/if}}>
+          <strong>{{label}}</strong><small>{{original}}</small>
+        </label>
+        {{/each}}
+      </div>
+      {{#if specialties.length}}
+      <div class="choice-grid specialties">
+        {{#each specialties}}
+        <label class="choice wide{{#if selected}} selected{{/if}}">
+          <input type="radio" name="draft.specialty" value="{{id}}" {{#if selected}}checked{{/if}}>
+          <strong>{{label}}</strong><small>{{original}}</small>
+          <span class="desc">{{hint}}</span>
+        </label>
+        {{/each}}
+      </div>
+      {{else}}
+      <p class="hint">{{localize "CANDELA.Creation.PickRole"}}</p>
+      {{/if}}
+    </fieldset>
+
+    {{#if hasSpecialty}}
+    <fieldset>
+      <legend>2 · {{localize "CANDELA.Creation.Step2"}} · 5 · {{localize "CANDELA.Creation.Step5"}}</legend>
+      <p class="hint">{{localize "CANDELA.Creation.ActionsHint" cap=limits.actionCap total=limits.freeActionPoints}}</p>
+      <p class="counter zero-pick{{#unless zeroPick}} missing{{/unless}}">{{localize "CANDELA.Creation.ZeroPick"}}: {{#if zeroPick}}{{zeroPick}} ✔{{else}}{{localize "CANDELA.Creation.ZeroNone"}}{{/if}}</p>
+      <p class="counter{{#if actionPoints.ok}} ok{{/if}}">{{localize "CANDELA.Creation.PointsLeft"}}: {{actionPoints.spent}}/{{actionPoints.total}}</p>
+      <table class="candela-table creation-actions">
+        <thead><tr>
+          <th>{{localize "CANDELA.Roll.Action"}}</th>
+          <th data-tooltip="{{localize "CANDELA.Creation.BaseHint"}}">{{localize "CANDELA.Creation.Base"}}</th>
+          <th data-tooltip="{{localize "CANDELA.Creation.ZeroHint"}}">{{localize "CANDELA.Creation.Zero"}}</th>
+          <th>{{localize "CANDELA.Creation.Extra"}}</th>
+          <th>{{localize "CANDELA.Creation.Total"}}</th>
+          <th data-tooltip="{{localize "CANDELA.Creation.GildHint"}}">{{localize "CANDELA.Creation.Gild"}}</th>
+        </tr></thead>
+        <tbody>
+          {{#each driveGroups as |group|}}
+          <tr class="group-row"><th colspan="6">{{group.label}}</th></tr>
+          {{#each group.actions as |a|}}
+          <tr>
+            <th data-tooltip="{{a.hint}}">{{a.label}}</th>
+            <td>{{a.base}}</td>
+            <td>{{#if a.canZero}}<input type="radio" name="draft.zero" value="{{a.id}}" {{#if a.isZero}}checked{{/if}}>{{/if}}</td>
+            <td><input type="number" name="draft.points.{{a.id}}" value="{{a.extra}}" min="0" max="2" step="1"></td>
+            <td class="total{{#if a.over}} over{{/if}}">{{a.total}}</td>
+            <td>{{#if a.baseGilded}}<span class="diamond gilded" data-tooltip="{{localize "CANDELA.Creation.BaseGilded"}}"></span>{{else}}<input type="radio" name="draft.gild" value="{{a.id}}" {{#if a.isGild}}checked{{/if}}>{{/if}}</td>
+          </tr>
+          {{/each}}
+          {{/each}}
+        </tbody>
+      </table>
+    </fieldset>
+
+    <fieldset>
+      <legend>3 · {{localize "CANDELA.Creation.Step3"}} · 4 · {{localize "CANDELA.Creation.Step4"}}</legend>
+      <p class="hint">{{localize "CANDELA.Creation.DrivesHint" cap=limits.driveCap total=limits.freeDrivePoints}}</p>
+      <p class="counter{{#if drivePoints.ok}} ok{{/if}}">{{localize "CANDELA.Creation.PointsLeft"}}: {{drivePoints.spent}}/{{drivePoints.total}}</p>
+      <table class="candela-table">
+        <thead><tr><th>{{localize "CANDELA.Sheet.Drives"}}</th><th>{{localize "CANDELA.Creation.Base"}}</th><th>{{localize "CANDELA.Creation.Extra"}}</th><th>{{localize "CANDELA.Creation.Total"}}</th><th>{{localize "CANDELA.Sheet.Resistance"}}</th></tr></thead>
+        <tbody>
+          {{#each driveGroups as |d|}}
+          <tr>
+            <th>{{d.label}}</th>
+            <td>{{d.base}}</td>
+            <td><input type="number" name="draft.drives.{{d.id}}" value="{{d.extra}}" min="0" max="6" step="1"></td>
+            <td class="total{{#if d.over}} over{{/if}}">{{d.total}}</td>
+            <td>{{d.resistance}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </fieldset>
+
+    <fieldset>
+      <legend>6 · {{localize "CANDELA.Creation.Step6"}}</legend>
+      {{#if noPack}}
+      <p class="hint">{{localize "CANDELA.Creation.NoPack"}}</p>
+      {{else}}
+      <p class="hint">{{localize "CANDELA.Creation.AbilitiesHint"}}</p>
+      <h4>{{localize "CANDELA.Ability.RoleAbilities"}}</h4>
+      <div class="ability-choices">
+        {{#each roleAbilities}}
+        <label class="choice wide{{#if selected}} selected{{/if}}">
+          <input type="radio" name="draft.roleAbility" value="{{id}}" {{#if selected}}checked{{/if}}>
+          <strong>{{name}}</strong><small>{{original}}</small>
+          <span class="desc">{{{description}}}</span>
+        </label>
+        {{/each}}
+      </div>
+      <h4>{{localize "CANDELA.Ability.SpecialtyAbilities"}}</h4>
+      <div class="ability-choices">
+        {{#each specAbilities}}
+        <label class="choice wide{{#if selected}} selected{{/if}}">
+          <input type="radio" name="draft.specAbility" value="{{id}}" {{#if selected}}checked{{/if}}>
+          <strong>{{name}}</strong><small>{{original}}</small>
+          <span class="desc">{{{description}}}</span>
+        </label>
+        {{/each}}
+      </div>
+      {{/if}}
+    </fieldset>
+    {{/if}}
+
+    <fieldset>
+      <legend>7 · {{localize "CANDELA.Creation.Step7"}}</legend>
+      <div class="form-group"><label>{{localize "CANDELA.Sheet.Name"}}</label><div class="form-fields"><input type="text" name="draft.name" value="{{draft.name}}"><input type="text" name="draft.pronouns" value="{{draft.pronouns}}" placeholder="{{localize "CANDELA.Sheet.Pronouns"}}"></div></div>
+      <label class="stacked">{{localize "CANDELA.Sheet.Catalyst"}}<small>{{localize "CANDELA.Sheet.CatalystHint"}}</small><textarea name="draft.catalyst" rows="2">{{draft.catalyst}}</textarea></label>
+      <label class="stacked">{{localize "CANDELA.Sheet.Question"}}<small>{{localize "CANDELA.Sheet.QuestionHint"}}</small><textarea name="draft.question" rows="2">{{draft.question}}</textarea></label>
+      <label class="stacked">{{localize "CANDELA.Sheet.Style"}}<small>{{localize "CANDELA.Sheet.StyleHint"}}</small><textarea name="draft.style" rows="2">{{draft.style}}</textarea></label>
+      {{#if keys.length}}
+      <p class="hint"><strong>{{localize "CANDELA.Sheet.Keys"}}:</strong> {{#each keys}}<span class="tag">{{this}}</span>{{/each}}</p>
+      {{/if}}
+      <p class="hint">{{localize "CANDELA.Creation.Step8Hint"}}</p>
+    </fieldset>
+  </div>
+
+  <footer class="creation-footer">
+    {{#if errors.length}}
+    <ul class="errors">{{#each errors}}<li>{{this}}</li>{{/each}}</ul>
+    {{/if}}
+    <button type="submit" class="primary" {{#unless valid}}disabled{{/unless}}><i class="fa-solid fa-check"></i> {{localize "CANDELA.Creation.Finish"}}</button>
+  </footer>
+</div>
