@@ -1,6 +1,6 @@
 # Registro de cambios
 
-## [Sin publicar]
+## [1.0.7]
 
 ### Corregido
 

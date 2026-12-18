@@ -14,14 +14,14 @@ Es un proyecto de aficionados, gratuito y sin ánimo de lucro. No está afiliado
 2. Pega esta URL en **URL del manifiesto** y pulsa **Instalar**:
 
    ```
-   https://github.com/sergiotxc/candela-obscura-foundry/releases/download/v1.0.6/system.json
+   https://raw.githubusercontent.com/sergiotxc/candela-obscura-foundry/main/system.json
    ```
 
 3. Crea un mundo con el sistema **Candela Obscura (no oficial, en español)**.
 
 Foundry avisará cuando haya versiones nuevas.
 
-**A mano**: descarga `candela-obscura.zip` de la [release v1.0.6](https://github.com/sergiotxc/candela-obscura-foundry/releases/tag/v1.0.6), crea la carpeta `Data/systems/candela-obscura/` y descomprime el ZIP dentro. Debe quedar `Data/systems/candela-obscura/system.json`.
+**A mano**: descarga `candela-obscura.zip` de la [release v1.0.7](https://github.com/sergiotxc/candela-obscura-foundry/releases/tag/v1.0.7), crea la carpeta `Data/systems/candela-obscura/` y descomprime el ZIP dentro. Debe quedar `Data/systems/candela-obscura/system.json`.
 
 Requiere Foundry VTT v13. Para Foundry v14 está la versión 2.0.0, en la rama [`v14`](https://github.com/sergiotxc/candela-obscura-foundry/tree/v14).
 
