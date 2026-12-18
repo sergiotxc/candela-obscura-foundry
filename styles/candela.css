@@ -532,3 +532,35 @@
 .candela-obscura .roll-action-name { font-family: var(--co-display); font-size: 26px; letter-spacing: 0.03em; color: var(--co-ink); }
 .candela-obscura .roll-action-meta { color: var(--co-ink-soft); font-size: 13px; }
 .candela-obscura .roll-action-meta .gilded-mark { color: var(--co-gold-deep); font-weight: 600; }
+
+/* ==========================================================================
+   Contraste y desbordes (revisión del 18/12/2026)
+   ========================================================================== */
+
+/* Enlaces a documentos sobre el papel: el tema oscuro les da fondo oscuro y la regla de arriba,
+   color de tinta, así que no se leían. */
+.application.candela-obscura .window-content a.content-link,
+.application.candela-obscura .window-content a.inline-roll {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--co-paper-line);
+  color: var(--co-ink);
+  text-shadow: none;
+}
+.application.candela-obscura .window-content a.content-link i,
+.application.candela-obscura .window-content a.inline-roll i { color: var(--co-gold-deep); }
+.application.candela-obscura .window-content a.content-link:hover,
+.application.candela-obscura .window-content a.inline-roll:hover { background: var(--co-paper-dark); border-color: var(--co-gold-deep); }
+.application.candela-obscura .window-content a.content-link.broken { color: var(--co-red); }
+
+/* Tablas (creación, marcas…): el tema oscuro pinta la cabecera de oscuro bajo un texto de tinta. */
+.application.candela-obscura .window-content table thead,
+.application.candela-obscura .window-content table thead tr { background: transparent; }
+.application.candela-obscura .window-content table thead th { background: transparent; color: var(--co-ink); text-shadow: none; }
+
+/* PNJ: el tipo ocupa lo justo y la ocupación se lleva el resto del ancho. */
+.candela-obscura .npc-sheet .identity-row.fields label:first-child { flex: 0 0 auto; }
+.candela-obscura .npc-sheet .identity-row.fields label:first-child select { flex: 0 0 150px; }
+.candela-obscura .npc-sheet .identity-row.fields label:last-child { flex: 1 1 340px; }
+
+/* Diálogos de ancho automático (ayudar, cicatriz…): un mínimo para que etiquetas y botones no se partan. */
+.application.dialog.candela-dialog { min-width: 440px; }

@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## [Sin publicar]
+
+### Corregido
+
+- Los enlaces a documentos dentro de las fichas (notas de PNJ, objetos, habilidades) no se leían con el tema oscuro: ahora son etiquetas claras con borde.
+- Las cabeceras de las tablas del asistente de creación y del diálogo de marcas salían en tinta sobre una franja oscura.
+- En la ficha de PNJ, el campo «Especialidad u ocupación» tiene más ancho y baja de línea si no cabe.
+- Los diálogos de ancho automático (ayudar, cicatriz…) tienen un ancho mínimo para que etiquetas y botones no se partan.
+
 ## [1.0.6]
 
 Primera versión pública.
