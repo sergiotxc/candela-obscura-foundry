@@ -1,12 +1,13 @@
 {
   "id": "candela-obscura",
+  "type": "system",
   "title": "Candela Obscura (no oficial, en español)",
-  "description": "Sistema no oficial para Foundry VTT v13, compatible con Candela Obscura™ (Darrington Press), con todos los textos en español: fichas de investigador, círculo y PNJ, tiradas de acción con dados dorados, resistencias, marcas y cicatrices, creación de personajes y círculos, Iluminación, avance y cuentas atrás. Basado en candelafvtt de Ceriath.",
+  "description": "Sistema no oficial para Foundry VTT v14, compatible con Candela Obscura™ (Darrington Press), con todos los textos en español: fichas de investigador, círculo y PNJ, tiradas de acción con dados dorados, resistencias, marcas y cicatrices, creación de personajes y círculos, Iluminación, avance y cuentas atrás. Basado en candelafvtt de Ceriath.",
   "version": "1.0.6",
   "license": "LICENSE.txt",
   "authors": [
     {
-      "name": "sergiotxc (adaptación a V13 y traducción al español)",
+      "name": "sergiotxc (adaptación a V13 y V14 y traducción al español)",
       "url": "https://github.com/sergiotxc"
     },
     {
@@ -15,8 +16,9 @@
     }
   ],
   "compatibility": {
-    "minimum": "13",
-    "verified": "13"
+    "minimum": "14",
+    "verified": "14.371",
+    "maximum": "14"
   },
   "esmodules": [
     "candela.mjs"

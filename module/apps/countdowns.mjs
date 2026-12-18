@@ -4,7 +4,7 @@ import { formData, esc } from "../helpers/chat.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const loc = key => game.i18n.localize(key);
-const fmt = (key, data) => game.i18n.format(key, data);
+const fmt = (key, data) => game.i18n.localize(key, data);
 
 /**
  * Dados de cuenta atrás (p. 166-167). Se guardan en un ajuste de mundo: solo el GM los modifica;

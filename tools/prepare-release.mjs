@@ -19,7 +19,7 @@ Object.assign(manifest, {
   download: `${base}/releases/download/v${version}/${manifest.id}.zip`,
   readme: `${base}#readme`,
   bugs: `${base}/issues`,
-  changelog: `${base}/blob/main/CHANGELOG.md`
+  changelog: `${base}/blob/v${version}/CHANGELOG.md`
 });
 manifest.authors = manifest.authors.map(a => (a.url?.startsWith("https://github.com/") && !a.url.includes("/ceriath")
   ? { ...a, url: `https://github.com/${repo.split("/")[0]}` } : a));

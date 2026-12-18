@@ -209,7 +209,7 @@ export class CandelaActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     if (!item) return;
     const ok = await DialogV2.confirm({
       window: { title: game.i18n.localize("CANDELA.Delete") },
-      content: `<p>${game.i18n.format("CANDELA.DeleteConfirm", { name: Handlebars.escapeExpression(item.name) })}</p>`,
+      content: `<p>${game.i18n.localize("CANDELA.DeleteConfirm", { name: Handlebars.escapeExpression(item.name) })}</p>`,
       rejectClose: false
     });
     if (ok) await item.delete();

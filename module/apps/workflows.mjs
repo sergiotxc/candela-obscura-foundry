@@ -5,7 +5,7 @@ import { requestUpdate } from "../helpers/socket.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const loc = key => game.i18n.localize(key);
-const fmt = (key, data) => game.i18n.format(key, data);
+const fmt = (key, data) => game.i18n.localize(key, data);
 const num = v => Math.max(0, Math.trunc(Number(v)) || 0);
 
 /** Diálogo de formulario genérico. Devuelve los datos del formulario o null. */

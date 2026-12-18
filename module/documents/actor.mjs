@@ -114,7 +114,7 @@ export class CandelaActor extends Actor {
       const res = applyMarks(this.system.marks[key].value, incoming, CANDELA.limits.marksMax);
       update[`system.marks.${key}.value`] = res.value;
       for (let i = 0; i < res.scars; i++) scars.push(key);
-      lines.push(game.i18n.format("CANDELA.Marks.TakenLine", {
+      lines.push(game.i18n.localize("CANDELA.Marks.TakenLine", {
         n: incoming, type: game.i18n.localize(CANDELA.marks[key].label), value: res.value
       }));
     }
@@ -125,7 +125,7 @@ export class CandelaActor extends Actor {
     let content = `<ul>${lines.map(l => `<li>${l}</li>`).join("")}</ul>`;
     if (scars.length) {
       const types = scars.map(s => game.i18n.localize(CANDELA.marks[s].label)).join(", ");
-      content += `<p class="warn"><i class="fa-solid fa-skull"></i> ${game.i18n.format("CANDELA.Marks.ScarNotice", { types })}</p>`;
+      content += `<p class="warn"><i class="fa-solid fa-skull"></i> ${game.i18n.localize("CANDELA.Marks.ScarNotice", { types })}</p>`;
     }
     await postCard({ actor: this, title: game.i18n.localize("CANDELA.Marks.CardTitle"), content, cls: "marks" });
     return scars;
@@ -147,7 +147,7 @@ export class CandelaActor extends Actor {
     await this.update(update);
     const fatal = scars.length >= CANDELA.limits.fatalScar;
     const shift = (from && to && from !== to)
-      ? game.i18n.format("CANDELA.Scar.ShiftLine", {
+      ? game.i18n.localize("CANDELA.Scar.ShiftLine", {
         from: game.i18n.localize(CANDELA.actions[from].label), to: game.i18n.localize(CANDELA.actions[to].label)
       })
       : game.i18n.localize("CANDELA.Scar.NoShift");

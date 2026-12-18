@@ -2,7 +2,7 @@
   "name": "candela-obscura-foundry",
   "private": true,
   "type": "module",
-  "description": "Sistema no oficial para Foundry VTT v13 (herramientas de desarrollo)",
+  "description": "Sistema no oficial para Foundry VTT v14 (herramientas de desarrollo)",
   "scripts": {
     "test": "node tools/test-logic.mjs",
     "build:src": "node tools/build-packs.mjs --src-only",

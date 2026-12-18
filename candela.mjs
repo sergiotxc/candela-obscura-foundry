@@ -1,5 +1,5 @@
 /**
- * Candela Obscura para Foundry VTT v13 (sistema no oficial, en español).
+ * Candela Obscura para Foundry VTT v14 (sistema no oficial, en español).
  * Basado en candelafvtt de Ceriath (AGPL-3.0).
  */
 import { CANDELA, SYSTEM_ID } from "./module/config.mjs";

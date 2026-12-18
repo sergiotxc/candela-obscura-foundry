@@ -6,7 +6,7 @@ export const MANUAL_TITLE = "Manual del sistema Candela Obscura";
 
 export const MANUAL_PAGES = [
   ["Primeros pasos", `
-<p>Este sistema no oficial permite jugar a <em>Candela Obscura</em> (Darrington Press) en Foundry VTT v13. Necesitas el reglamento: aquí solo hay resúmenes mecánicos con el nombre original y la página para consultar cada regla.</p>
+<p>Este sistema no oficial permite jugar a <em>Candela Obscura</em> (Darrington Press) en Foundry VTT v14. Necesitas el reglamento: aquí solo hay resúmenes mecánicos con el nombre original y la página para consultar cada regla.</p>
 <h2>Preparar la mesa</h2>
 <ol>
 <li>En el directorio de actores pulsa <strong>Nuevo investigador</strong>. Se abre el asistente de creación (pasos 1-7, p. 19-33): rol y especialidad, puntuaciones de acción, impulsos, resistencias, acciones doradas, habilidades y detalles.</li>

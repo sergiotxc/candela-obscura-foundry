@@ -1,6 +1,6 @@
-# Candela Obscura para Foundry VTT v13 (no oficial, en español)
+# Candela Obscura para Foundry VTT v14 (no oficial, en español)
 
-Sistema no oficial para jugar a *Candela Obscura*™ (Darrington Press) en Foundry VTT v13, con todos los textos en español. Incluye fichas de investigador, círculo y PNJ, tiradas de acción con dados dorados y resistencia, marcas y cicatrices, asistentes de creación de investigadores y círculos, Iluminación, avance, recursos entre encargos y cuentas atrás.
+Sistema no oficial para jugar a *Candela Obscura*™ (Darrington Press) en Foundry VTT v14, con todos los textos en español. Incluye fichas de investigador, círculo y PNJ, tiradas de acción con dados dorados y resistencia, marcas y cicatrices, asistentes de creación de investigadores y círculos, Iluminación, avance, recursos entre encargos y cuentas atrás.
 
 > **Necesitas el reglamento.** El sistema solo trae resúmenes mecánicos propios, con el nombre original y la página de cada regla. No incluye texto ni mapas del libro.
 
@@ -23,7 +23,13 @@ Foundry avisará cuando haya versiones nuevas.
 
 **A mano**: descarga `candela-obscura.zip` de la [última release](https://github.com/sergiotxc/candela-obscura-foundry/releases/latest), crea la carpeta `Data/systems/candela-obscura/` y descomprime el ZIP dentro. Debe quedar `Data/systems/candela-obscura/system.json`.
 
-Requiere Foundry VTT v13.
+Requiere Foundry VTT v14.
+
+**¿Sigues en Foundry v13?** Usa la versión 1.0.6 (rama `main`), con este manifiesto:
+
+```
+https://github.com/sergiotxc/candela-obscura-foundry/releases/download/v1.0.6/system.json
+```
 
 ## Capturas
 

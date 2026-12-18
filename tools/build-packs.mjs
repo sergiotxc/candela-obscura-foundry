@@ -25,7 +25,13 @@ const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "system.json"), "utf
 const lang = JSON.parse(fs.readFileSync(path.join(ROOT, "lang/es.json"), "utf8")).CANDELA;
 const SRC_ONLY = process.argv.includes("--src-only");
 
-const STATS = { coreVersion: "13.351", systemId: manifest.id, systemVersion: manifest.version };
+// V14 exige createdTime y modifiedTime en las estadísticas de los documentos (#13058): fecha fija para que el
+// resultado no cambie entre compilaciones.
+const BUILD_TIME = Date.UTC(2026, 11, 18);
+const STATS = {
+  coreVersion: "14.371", systemId: manifest.id, systemVersion: manifest.version,
+  createdTime: BUILD_TIME, modifiedTime: BUILD_TIME, lastModifiedBy: null
+};
 const ALNUM = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
 /** _id estable de 16 caracteres derivado de un texto. */
@@ -147,7 +153,7 @@ function buildMacros() {
   list.forEach(([f, name, command, img], i) => {
     const _id = stableId(`${pack}/${command}`);
     docs.push({
-      // En v13 «author» es obligatorio en las macros; sin él, Foundry descarta el documento al cargar el compendio.
+      // En v13 y v14 conviene dar «author» en las macros; sin él, Foundry descarta el documento al cargar el compendio.
       _id, _key: `!macros!${_id}`, name, type: "script", author: MACRO_AUTHOR, command, img, scope: "global",
       folder: folders[f]._id, sort: (i + 1) * 100000, ownership: { default: 0 }, flags: {}, _stats: STATS
     });

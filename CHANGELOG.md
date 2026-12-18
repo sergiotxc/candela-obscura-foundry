@@ -1,6 +1,15 @@
 # Registro de cambios
 
-## [Sin publicar]
+## [2.0.0]
+
+Versión para Foundry VTT v14 (preparada para la 14.371). Para Foundry v13, sigue disponible la 1.0.6.
+
+### Cambiado
+
+- Compatibilidad: Foundry v14. El manifiesto declara el tipo de paquete («system»).
+- Los textos con datos usan `game.i18n.localize(clave, datos)`, que en v14 sustituye a `game.i18n.format`.
+- Las tarjetas de tirada aplican el modo de visibilidad del chat de v14 (`ChatMessage.applyMode`) en lugar del antiguo modo de tirada.
+- Los compendios se generan con las estadísticas de documento que pide v14 (fechas de creación y modificación).
 
 ### Corregido
 

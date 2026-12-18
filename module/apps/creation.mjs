@@ -2,7 +2,7 @@ import { CANDELA, SYSTEM_ID } from "../config.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const loc = key => game.i18n.localize(key);
-const fmt = (key, data) => game.i18n.format(key, data);
+const fmt = (key, data) => game.i18n.localize(key, data);
 
 /**
  * Asistente de creación de investigador. Sigue los pasos 1-7 del capítulo «Making a Character» (p. 19-33).

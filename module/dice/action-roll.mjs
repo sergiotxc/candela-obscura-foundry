@@ -48,8 +48,8 @@ export async function rollAction(actionId = null, { actor = null } = {}) {
   const content = await render("apps/roll-dialog.hbs", context);
 
   const title = fixed
-    ? game.i18n.format("CANDELA.Roll.DialogTitleAction", { name: actor.name, action: context.action.label })
-    : game.i18n.format("CANDELA.Roll.DialogTitle", { name: actor.name });
+    ? game.i18n.localize("CANDELA.Roll.DialogTitleAction", { name: actor.name, action: context.action.label })
+    : game.i18n.localize("CANDELA.Roll.DialogTitle", { name: actor.name });
   const data = await DialogV2.wait({
     classes: ["candela-obscura", "candela-dialog", "roll-dialog"],
     window: { title, icon: "fa-solid fa-dice-d6", resizable: true },
@@ -107,9 +107,9 @@ function activateRollDialog(root, actor) {
     const available = actor.system.drives[d.driveKey]?.value ?? 0;
     const lines = [];
     if (pool.zeroMode) lines.push(`<strong>${loc("CANDELA.Roll.ZeroMode")}</strong>`);
-    else lines.push(game.i18n.format("CANDELA.Roll.PoolSummary", { total: pool.total, gilded: pool.gilded }));
-    if (pool.capped) lines.push(`<span class="warn">${game.i18n.format("CANDELA.Roll.Capped", { requested: pool.requested })}</span>`);
-    if (spent > available) lines.push(`<span class="warn">${game.i18n.format("CANDELA.Roll.NotEnoughDrive", { available })}</span>`);
+    else lines.push(game.i18n.localize("CANDELA.Roll.PoolSummary", { total: pool.total, gilded: pool.gilded }));
+    if (pool.capped) lines.push(`<span class="warn">${game.i18n.localize("CANDELA.Roll.Capped", { requested: pool.requested })}</span>`);
+    if (spent > available) lines.push(`<span class="warn">${game.i18n.localize("CANDELA.Roll.NotEnoughDrive", { available })}</span>`);
     summary.innerHTML = lines.join("<br>");
   };
   form.addEventListener("input", refresh);
@@ -129,7 +129,7 @@ async function executeRoll(actor, data) {
   const stamina = circle?.hasAbility("Stamina Training") ? Math.min(num(data.stamina), circle.system.staminaDice) : 0;
 
   if (spent > actor.system.drives[driveKey].value) {
-    ui.notifications.warn(game.i18n.format("CANDELA.Roll.NotEnoughDrive", { available: actor.system.drives[driveKey].value }));
+    ui.notifications.warn(game.i18n.localize("CANDELA.Roll.NotEnoughDrive", { available: actor.system.drives[driveKey].value }));
     return null;
   }
 
@@ -150,10 +150,10 @@ async function executeRoll(actor, data) {
   if (stamina) await requestUpdate(circle, { "system.staminaDice": circle.system.staminaDice - stamina });
 
   const spentNotes = [];
-  if (spent) spentNotes.push(game.i18n.format("CANDELA.Roll.SpentDrive", { n: spent, drive: loc(CANDELA.drives[driveKey].label) }));
-  if (num(data.assist)) spentNotes.push(game.i18n.format("CANDELA.Roll.SpentAssist", { n: num(data.assist) }));
-  if (train) spentNotes.push(game.i18n.format("CANDELA.Roll.SpentTrain", { n: train }));
-  if (stamina) spentNotes.push(game.i18n.format("CANDELA.Roll.SpentStamina", { n: stamina }));
+  if (spent) spentNotes.push(game.i18n.localize("CANDELA.Roll.SpentDrive", { n: spent, drive: loc(CANDELA.drives[driveKey].label) }));
+  if (num(data.assist)) spentNotes.push(game.i18n.localize("CANDELA.Roll.SpentAssist", { n: num(data.assist) }));
+  if (train) spentNotes.push(game.i18n.localize("CANDELA.Roll.SpentTrain", { n: train }));
+  if (stamina) spentNotes.push(game.i18n.localize("CANDELA.Roll.SpentStamina", { n: stamina }));
 
   return throwDice({
     actor, pool,
@@ -234,9 +234,8 @@ async function throwDice({ actor, pool, state }) {
     sound: CONFIG.sounds.dice,
     flags: { [SYSTEM_ID]: { roll: state } }
   };
-  const mode = game.settings.get("core", "rollMode");
-  if (typeof ChatMessage.implementation.applyRollMode === "function") ChatMessage.implementation.applyRollMode(messageData, mode);
-  return ChatMessage.implementation.create(messageData);
+  // V14: los «modos de tirada» pasan a ser modos de visibilidad del mensaje; sin modo, se usa el elegido en el chat.
+  return ChatMessage.implementation.create(ChatMessage.implementation.applyMode(messageData));
 }
 
 /** Genera el HTML de la tarjeta a partir del estado guardado en el mensaje. */
@@ -273,8 +272,8 @@ export async function renderRollCard(state) {
       ...outcomeOf(state.resolved.outcome),
       recoverText: state.resolved.recover && drive
         ? (state.resolved.recovered === 0
-          ? game.i18n.format("CANDELA.Roll.RecoverFull", { drive: driveLabel })
-          : game.i18n.format("CANDELA.Roll.Recovered", { drive: driveLabel }))
+          ? game.i18n.localize("CANDELA.Roll.RecoverFull", { drive: driveLabel })
+          : game.i18n.localize("CANDELA.Roll.Recovered", { drive: driveLabel }))
         : ""
     } : null,
     keep: { value: ev.value, ...outcomeOf(ev.outcome) },
@@ -348,7 +347,7 @@ async function resistRoll(message) {
   const pool = resistancePool({ rating: state.rating, gilded: state.actionGilded });
   const ok = await DialogV2.confirm({
     window: { title: loc("CANDELA.Resist.Title") },
-    content: `<p>${game.i18n.format("CANDELA.Resist.Confirm", {
+    content: `<p>${game.i18n.localize("CANDELA.Resist.Confirm", {
       drive: driveLabel,
       dice: pool.zeroMode ? loc("CANDELA.Roll.ZeroModeShort") : pool.total
     })}</p>`,
@@ -356,7 +355,7 @@ async function resistRoll(message) {
   });
   if (!ok) return;
   if (!(await actor.burnResistance(drive))) {
-    ui.notifications.warn(game.i18n.format("CANDELA.Resist.None", { drive: driveLabel }));
+    ui.notifications.warn(game.i18n.localize("CANDELA.Resist.None", { drive: driveLabel }));
     return;
   }
   state.superseded = true;
@@ -369,7 +368,7 @@ async function resistRoll(message) {
       rating: state.rating,
       actionGilded: state.actionGilded,
       note: "",
-      spent: [game.i18n.format("CANDELA.Resist.Burned", { drive: driveLabel })],
+      spent: [game.i18n.localize("CANDELA.Resist.Burned", { drive: driveLabel })],
       resist: (state.resist ?? 0) + 1
     }
   });
@@ -401,7 +400,7 @@ export async function assistAlly({ actor = null } = {}) {
     <p class="hint">${loc("CANDELA.Assist.Hint")}</p>`;
   const data = await DialogV2.wait({
     classes: ["candela-obscura", "candela-dialog"],
-    window: { title: game.i18n.format("CANDELA.Assist.Title", { name: actor.name }), icon: "fa-solid fa-handshake-angle" },
+    window: { title: game.i18n.localize("CANDELA.Assist.Title", { name: actor.name }), icon: "fa-solid fa-handshake-angle" },
     content, rejectClose: false,
     buttons: [
       { action: "ok", label: loc("CANDELA.Assist.Confirm"), icon: "fa-solid fa-handshake-angle", default: true, callback: (event, button) => formData(button.form) },
@@ -412,10 +411,10 @@ export async function assistAlly({ actor = null } = {}) {
   const drive = CANDELA.actions[data.action].drive;
   const driveLabel = loc(CANDELA.drives[drive].label);
   if (!(await actor.spendDrive(drive, 1))) {
-    ui.notifications.warn(game.i18n.format("CANDELA.Assist.NoDrive", { drive: driveLabel }));
+    ui.notifications.warn(game.i18n.localize("CANDELA.Assist.NoDrive", { drive: driveLabel }));
     return null;
   }
-  let body = `<p>${game.i18n.format("CANDELA.Assist.Card", {
+  let body = `<p>${game.i18n.localize("CANDELA.Assist.Card", {
     name: esc(actor.name), ally: esc(data.ally || loc("CANDELA.Assist.SomeAlly")),
     action: esc(loc(CANDELA.actions[data.action].label)), drive: esc(driveLabel)
   })}</p>`;

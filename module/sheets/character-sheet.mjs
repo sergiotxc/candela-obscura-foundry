@@ -278,7 +278,7 @@ export class CharacterSheet extends CandelaActorSheet {
     const roll = await new Roll("1d6").evaluate();
     return roll.toMessage({
       speaker: ChatMessage.implementation.getSpeaker({ actor: this.document }),
-      flavor: game.i18n.format("CANDELA.Relationship.RollFlavor", {
+      flavor: game.i18n.localize("CANDELA.Relationship.RollFlavor", {
         type: loc(`CANDELA.Relationship.${rel.type}`),
         name: Handlebars.escapeExpression(rel.name || "…"),
         n: roll.total,

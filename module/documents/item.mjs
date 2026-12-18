@@ -9,7 +9,7 @@ export class CandelaItem extends Item {
   get reference() {
     const parts = [];
     if (this.system.original) parts.push(this.system.original);
-    if (this.system.page) parts.push(game.i18n.format("CANDELA.Page", { page: this.system.page }));
+    if (this.system.page) parts.push(game.i18n.localize("CANDELA.Page", { page: this.system.page }));
     return parts.join(" · ");
   }
 
@@ -26,7 +26,7 @@ export class CandelaItem extends Item {
     const update = {};
     if (this.hasUses) {
       if (this.system.uses.value < 1) {
-        ui.notifications.warn(game.i18n.format("CANDELA.Warn.NoUses", { name: this.name }));
+        ui.notifications.warn(game.i18n.localize("CANDELA.Warn.NoUses", { name: this.name }));
         return null;
       }
       update["system.uses.value"] = this.system.uses.value - 1;
@@ -51,7 +51,7 @@ export class CandelaItem extends Item {
     content += description;
     if (this.hasUses) {
       const per = this.type === "ability" ? game.i18n.localize(CANDELA.usePeriods[this.system.uses.per] ?? "") : "";
-      content += `<p class="uses">${game.i18n.format("CANDELA.Uses.Left", {
+      content += `<p class="uses">${game.i18n.localize("CANDELA.Uses.Left", {
         value: this.system.uses.value, max: this.system.uses.max
       })} ${esc(per)}</p>`;
     }
